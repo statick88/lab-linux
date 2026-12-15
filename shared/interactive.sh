@@ -22,7 +22,9 @@ menu_interactivo() {
         read -r choice
         case "$choice" in
             t|T|tareas)
+                CURRICULUM_LAB_LAUNCHED=
                 mostrar_menu_tareas
+                [ "${CURRICULUM_LAB_LAUNCHED:-}" = 1 ] && return 0
                 ;;
             q|Q|quit|exit)
                 echo "  👋 ¡Hasta luego!"

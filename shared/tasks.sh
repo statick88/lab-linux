@@ -169,9 +169,11 @@ mostrar_menu_tareas() {
                 if [ "$tarea_num" -ge 1 ] && [ "$tarea_num" -le "$total" ]; then
                     clear
                     curriculum_start "$(get_tarea_curriculum_id "$tarea_num")"
+                    CURRICULUM_LAB_LAUNCHED=1
                     echo ""
-                    echo -n "  Presiona Enter para volver a las tareas..."
-                    read -r
+                    echo "  Laboratorio activo: ejecuta los comandos mostrados y después usa verificar."
+                    echo "  Usa pista si necesitas orientación; tareas abre otro laboratorio."
+                    return 0
                 else
                     error "Opción inválida"
                 fi
