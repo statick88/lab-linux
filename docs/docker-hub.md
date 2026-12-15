@@ -23,10 +23,11 @@ Laboratorio interactivo de administración de servidores Linux con 11 unidades i
 > **Seguridad:** usa una VM dedicada y desechable. Esta imagen requiere modo privilegiado y acceso al daemon Docker del host. No es un sandbox.
 
 ```bash
+docker pull --platform linux/amd64 statick/lab-linux:latest
 docker volume create lab-data
 DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
 
-docker run --name lab --privileged --group-add "$DOCKER_GID" \
+docker run --platform linux/amd64 --name lab --privileged --group-add "$DOCKER_GID" \
   -v lab-data:/home/estudiante/laboratorio \
   -v /var/run/docker.sock:/var/run/docker.sock \
   -it statick/lab-linux:latest bash
@@ -34,7 +35,27 @@ docker run --name lab --privileged --group-add "$DOCKER_GID" \
 
 La imagen publicada está disponible para `linux/amd64` (x86_64).
 
-Dentro del contenedor, usa `menu`, `jugar`, `retos`, `tareas`, `evaluar`, `revelar-frase` y `progreso`. `tareas` abre laboratorios guiados y verificables. El laboratorio conserva el avance de cada unidad en el volumen `lab-data`.
+Dentro del contenedor, usa `menu`, `jugar`, `retos`, `tareas`, `evaluar`, `revelar-frase` y `progreso`.
+
+Para una tarea curricular:
+
+```bash
+tareas
+```
+
+Elige un número. Ejecuta el comando mostrado y valida cada paso con:
+
+```bash
+verificar
+```
+
+Para la tarea Docker, confirma antes Compose v2:
+
+```bash
+docker compose version --short
+```
+
+`comprobar` no existe; usa `pista` si necesitas ayuda. El laboratorio conserva el avance en `lab-data`.
 
 ## Reanudar y limpiar
 

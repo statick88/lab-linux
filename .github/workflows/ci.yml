@@ -65,7 +65,7 @@ jobs:
             -v $(pwd)/shared:/opt/shared:ro \
             -v $(pwd)/curriculum-labs:/opt/curriculum-labs:ro \
             lab-linux \
-            -c "cd /opt/lab-tests && bash curriculum_ubuntu_test.sh && bash curriculum_docker_test.sh && bash curriculum_apache_test.sh && bash curriculum_nginx_test.sh && bash tasks_menu_test.sh"
+            -c "cd /opt/lab-tests && bash docker_compose_cli_test.sh && bash curriculum_ubuntu_test.sh && bash curriculum_docker_test.sh && bash curriculum_apache_test.sh && bash curriculum_nginx_test.sh && bash tasks_menu_test.sh"
 
       - name: Build and verify PDF generation
         run: |
