@@ -28,6 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     sudo \
     openssl \
     nginx \
+    apache2 \
     rsync \
     ufw \
     openssh-client \
@@ -60,8 +61,9 @@ COPY entrypoint.sh /entrypoint.sh
 COPY shared/ /shared/
 COPY shared/ /opt/shared/
 
-# Copiar unidades del curso a /opt (fuera del volume mount)
+# Copiar unidades y laboratorios curriculares a /opt (fuera del volume mount)
 COPY units/ /opt/lab-units/
+COPY curriculum-labs/ /opt/curriculum-labs/
 
 # Copiar tests de métricas
 COPY tests/ /opt/lab-tests/
@@ -84,6 +86,7 @@ RUN chmod +x /entrypoint.sh && \
     chmod +x /generar-pdf.sh && \
     chmod +x /opt/metrics_test.sh && \
     find /opt/lab-units -name "*.sh" -exec chmod +x {} \; && \
+    find /opt/curriculum-labs -name "*.sh" -exec chmod +x {} \; && \
     find /opt/lab-tests -name "*.sh" -exec chmod +x {} \; && \
     chown -R estudiante:estudiante /home/estudiante/laboratorio
 
