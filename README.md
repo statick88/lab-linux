@@ -121,7 +121,7 @@ La imagen se construye y ejecuta en Linux **x86_64** (`linux/amd64`). El laborat
 brew install --cask docker
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
-export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
+export DOCKER_GID="$(stat -f '%g' /var/run/docker.sock)"
 docker compose build && docker compose up -d
 docker compose exec lab-linux bash
 ```

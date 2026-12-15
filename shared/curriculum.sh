@@ -109,12 +109,18 @@ curriculum_lab_hint() {
 }
 
 curriculum_start() {
-    local lab_id="$1"
-    # El laboratorio legado define un alias pista; retirarlo permite usar la ayuda curricular.
-    unalias pista 2>/dev/null || true
+    local lab_id="$1" legacy_alias="$CURRICULUM_HOME/.legacy-pista-alias"
     mkdir -p "$CURRICULUM_HOME/$lab_id" || return 1
+    alias pista > "$legacy_alias" 2>/dev/null || :
+    # El laboratorio usa su propia pista mientras está activo; el menú normal restaura el alias previo.
+    unalias pista 2>/dev/null || true
     printf '%s\n' "$lab_id" > "$CURRICULUM_HOME/.active-lab"
     curriculum_lab_show "$lab_id"
+}
+
+curriculum_restore_legacy_pista() {
+    local legacy_alias="$CURRICULUM_HOME/.legacy-pista-alias"
+    [ -f "$legacy_alias" ] && source "$legacy_alias"
 }
 
 _curriculum_active_lab() {

@@ -76,7 +76,7 @@ EOF
             cat <<EOF
 Comprueba únicamente la sintaxis de tu archivo local; -t no inicia ni reinicia Apache. Guarda la salida como evidencia:
 
-  apache2ctl -t -f "$lab_dir/conf/apache.conf" | tee "$lab_dir/evidencias/apache-configtest.txt"
+  apache2ctl -t -f "$lab_dir/conf/apache.conf" 2>&1 | tee "$lab_dir/evidencias/apache-configtest.txt"
 
 La validación vuelve a ejecutar esa comprobación segura y exige que la evidencia contenga Syntax OK.
 EOF

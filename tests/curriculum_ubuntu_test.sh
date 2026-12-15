@@ -10,6 +10,12 @@ export CURRICULUM_LABS_DIR="$ROOT/curriculum-labs"
 # shellcheck source=../shared/curriculum.sh
 source "$ROOT/shared/curriculum.sh"
 
+alias pista='echo legacy-hint'
+curriculum_start ubuntu-server >/dev/null
+! alias pista >/dev/null 2>&1
+curriculum_restore_legacy_pista
+alias pista | grep -Fq 'legacy-hint'
+
 lab_dir="$HOME/laboratorio/curriculum/ubuntu-server"
 curriculum_start ubuntu-server >/dev/null
 [ "$(curriculum_lab_current_step ubuntu-server)" = 1 ]

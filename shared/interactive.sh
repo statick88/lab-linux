@@ -14,6 +14,7 @@ get_unit_num_romano() {
 
 # Menú principal interactivo
 menu_interactivo() {
+    curriculum_restore_legacy_pista
     while true; do
         clear
         mostrar_menu_principal
@@ -79,6 +80,7 @@ ver_retos_unidad() {
 
 # Jugar de forma interactiva
 jugar_interactivo() {
+    curriculum_restore_legacy_pista
     local unit="${1:-}"
 
     if [ -z "$unit" ]; then
