@@ -45,4 +45,29 @@ grep -Fq 'Nginx + SSL es el estándar de la web moderna. Dominarlo es indispensa
 [ "$(get_tarea_curriculum_id 4)" = 'nginx-tls' ]
 ! get_tarea_curriculum_id 5
 
+# Seleccionar una tarea debe devolver el control al shell para ejecutar el
+# comando mostrado y después usar verificar; no puede quedar esperando Enter.
+output=$(bash -c '
+    source "$1"
+    clear() { :; }
+    curriculum_start() { printf "START:%s\\n" "$1"; }
+    printf "1\\n" | mostrar_menu_tareas
+' _ "$SCRIPT_DIR/../shared/tasks.sh")
+grep -Fq 'START:ubuntu-server' <<<"$output"
+grep -Fq 'Laboratorio activo: ejecuta los comandos mostrados y después usa verificar.' <<<"$output"
+! grep -Fq 'Presiona Enter para volver a las tareas...' <<<"$output"
+
+# El menú principal también debe devolver el control al shell al lanzar un lab.
+output=$(bash -c '
+    source "$1"
+    source "$2"
+    clear() { :; }
+    mostrar_menu_principal() { :; }
+    curriculum_restore_legacy_pista() { :; }
+    curriculum_start() { printf "START:%s\\n" "$1"; }
+    printf "t\\n1\\n" | menu_interactivo
+' _ "$SCRIPT_DIR/../shared/tasks.sh" "$SCRIPT_DIR/../shared/interactive.sh")
+grep -Fq 'START:ubuntu-server' <<<"$output"
+! grep -Fq 'Presiona Enter para continuar...' <<<"$output"
+
 echo 'tasks_menu_test: PASS'
