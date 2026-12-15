@@ -14,12 +14,16 @@ get_unit_num_romano() {
 
 # Menú principal interactivo
 menu_interactivo() {
+    curriculum_restore_legacy_pista
     while true; do
         clear
         mostrar_menu_principal
-        echo -n "  Selecciona una opción (1-11, s=frase, q=salir): "
+        echo -n "  Selecciona una opción (1-11, t=tareas, s=frase, q=salir): "
         read -r choice
         case "$choice" in
+            t|T|tareas)
+                mostrar_menu_tareas
+                ;;
             q|Q|quit|exit)
                 echo "  👋 ¡Hasta luego!"
                 break
@@ -76,6 +80,7 @@ ver_retos_unidad() {
 
 # Jugar de forma interactiva
 jugar_interactivo() {
+    curriculum_restore_legacy_pista
     local unit="${1:-}"
 
     if [ -z "$unit" ]; then

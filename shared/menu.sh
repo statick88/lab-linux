@@ -19,7 +19,7 @@ mostrar_menu_principal() {
         printf "  ${VERDE}[%2d]${RESET} %s %s\n" "$((i+1))" "${ICONOS[$i]}" "${UNIDADES[$i]}"
     done
     separador
-    echo -e "  ${AMARILLO}[s]${RESET} 🔑 Revelar frase  ${AMARILLO}[q]${RESET} 🚪 Salir\n"
+    echo -e "  ${AMARILLO}[t]${RESET} 📘 Tareas curriculares  ${AMARILLO}[s]${RESET} 🔑 Revelar frase  ${AMARILLO}[q]${RESET} 🚪 Salir\n"
 }
 
 mostrar_menu_retos() {

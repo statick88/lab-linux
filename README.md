@@ -13,12 +13,36 @@
 ```bash
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
+export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
 docker compose build
 docker compose up -d
 docker compose exec lab-linux bash
 ```
 
-Dentro del contenedor: `menu` · `jugar` · `retos` · `evaluar` · `progreso`
+Dentro del contenedor: `menu` · `jugar` · `retos` · `tareas` · `evaluar` · `progreso`
+
+## Ejecutar la imagen publicada en Docker Hub (x86_64)
+
+Si solo necesitas usar el laboratorio, no hace falta clonar el repositorio. En una VM dedicada y desechable, crea primero el volumen que conserva tu progreso y luego inicia el laboratorio:
+
+```bash
+docker volume create lab-data
+# En Arch/Omarchy y otros Linux rootful: permite al usuario estudiante acceder al socket.
+export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
+
+docker run --name lab --privileged --group-add "$DOCKER_GID" \
+  -v lab-data:/home/estudiante/laboratorio \
+  -v /var/run/docker.sock:/var/run/docker.sock \
+  -it statick/lab-linux:latest bash
+```
+
+La imagen publicada contiene `linux/amd64` (x86_64). `--privileged` y el montaje del socket son necesarios para los retos de almacenamiento y Docker; ambos conceden al contenedor control efectivo sobre el daemon Docker del host. `--group-add` incorpora el GID real del socket para que el usuario `estudiante` pueda ejecutar la práctica Docker. No elimines estas opciones si quieres realizar las 11 unidades completas, y no ejecutes este comando en un equipo con datos o cargas que debas preservar.
+
+Al salir con `exit`, el contenedor se detiene y conserva el progreso en `lab-data`. Para reanudarlo, ejecuta `docker start -ai lab`. Para comprobar la plataforma antes de iniciarlo:
+
+```bash
+docker manifest inspect statick/lab-linux:latest --verbose
+```
 
 ## Comandos del contenedor
 
@@ -28,6 +52,7 @@ Dentro del contenedor: `menu` · `jugar` · `retos` · `evaluar` · `progreso`
 | `jugar` | Modo interactivo: instrucción → comando → verificar | Alias |
 | `unidad <n>` | Seleccionar unidad (ej: `unidad 3`) | Alias |
 | `retos` | Ver retos de la unidad actual | Alias |
+| `tareas` | Abrir laboratorios curriculares guiados y verificables | Alias |
 | `evaluar` | Ejecutar validación y mostrar puntaje | Alias |
 | `revelar-frase` | Revelar palabra al completar una unidad | Alias |
 | `progreso` | Ver barra de progreso global | Alias |
@@ -48,6 +73,10 @@ unidad 2       retos        (terminal)    evaluar    revelar-frase
 3. **Resolver** → ejecuta comandos en la terminal
 4. **Validar** → `evaluar` muestra ✓ PASS / ✗ FAIL por reto
 5. **Frase** → `revelar-frase` revela la palabra oculta
+
+## Tareas curriculares
+
+Desde `menu`, selecciona **`t`** para abrir **Tareas curriculares**. Esta sección reúne las fichas de trabajo proporcionadas por el docente, con objetivo, contenidos teóricos, tiempo estimado, nivel y rúbrica. También puedes abrirla directamente con `tareas`.
 
 ## Frase secreta
 
@@ -75,6 +104,14 @@ _ _ _ _ _ _ _ _ _ _ _
 
 **Total interno: 110 retos · 11/11 unidades implementadas.** La cobertura frente al brochure oficial, incluidos los temas incompletos, se documenta en el [mapa curricular](docs/curriculo.md).
 
+## Compatibilidad de arquitectura
+
+La imagen se construye y ejecuta en Linux **x86_64** (`linux/amd64`). El laboratorio no fija una plataforma distinta en el `Dockerfile` ni en Compose.
+
+> La Unidad VIII requiere un daemon Docker **rootful** del host. La configuración publicada monta `/var/run/docker.sock`; Docker rootless usa otra ruta y no es compatible sin adaptar `docker-compose.yml`.
+>
+> Antes de cualquier `docker compose` de esta guía, exporta el grupo del socket: `export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"`. Esto permite que `estudiante` ejecute los laboratorios Docker sin convertirlo en root.
+
 ## Instalación por sistema operativo
 
 <details>
@@ -84,6 +121,7 @@ _ _ _ _ _ _ _ _ _ _ _
 brew install --cask docker
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
+export DOCKER_GID="$(stat -f '%g' /var/run/docker.sock)"
 docker compose build && docker compose up -d
 docker compose exec lab-linux bash
 ```
@@ -98,6 +136,7 @@ sudo usermod -aG docker $USER
 # Cerrar y abrir sesión para aplicar el grupo
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
+export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
 docker compose build && docker compose up -d
 docker compose exec lab-linux bash
 ```
@@ -114,9 +153,40 @@ sudo systemctl start docker && sudo usermod -aG docker $USER
 # Cerrar y abrir sesión para aplicar el grupo
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
+export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
 docker compose build && docker compose up -d
 docker compose exec lab-linux bash
 ```
+</details>
+
+<details>
+<summary>Arch Linux / Omarchy (x86_64)</summary>
+
+> Omarchy está basado en Arch Linux, por lo que utiliza estas mismas instrucciones. Emplea una VM dedicada y desechable: el laboratorio se ejecuta con privilegios y expone el daemon Docker del host mediante `/var/run/docker.sock`.
+
+```bash
+sudo pacman -Syu --needed docker docker-compose git
+sudo systemctl enable --now docker.service
+sudo usermod -aG docker "$USER"
+# Cierra y vuelve a abrir la sesión para aplicar el nuevo grupo.
+
+docker version
+docker compose version
+
+git clone https://github.com/statick88/lab-linux.git
+cd lab-linux
+export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
+docker compose build
+docker compose up -d
+docker compose exec lab-linux bash
+```
+
+La configuración predeterminada requiere Docker rootful gestionado por systemd. Después de iniciar el laboratorio, confirma el acceso al socket del host desde el contenedor:
+
+```bash
+docker compose exec lab-linux docker version
+```
+
 </details>
 
 <details>
@@ -134,6 +204,7 @@ sudo usermod -aG docker $USER
 
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
+export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
 docker compose build && docker compose up -d
 docker compose exec lab-linux bash
 ```
