@@ -58,6 +58,15 @@ jobs:
             lab-linux \
             -c "cd /opt/lab-tests && bash metrics_unit_test.sh && bash metrics_integration_test.sh && bash metrics_e2e_test.sh"
 
+      - name: Run curriculum lab tests
+        run: |
+          docker run --rm --entrypoint bash \
+            -v $(pwd)/tests:/opt/lab-tests:ro \
+            -v $(pwd)/shared:/opt/shared:ro \
+            -v $(pwd)/curriculum-labs:/opt/curriculum-labs:ro \
+            lab-linux \
+            -c "cd /opt/lab-tests && bash curriculum_ubuntu_test.sh && bash curriculum_docker_test.sh && bash curriculum_apache_test.sh && bash curriculum_nginx_test.sh && bash tasks_menu_test.sh"
+
       - name: Build and verify PDF generation
         run: |
           docker run --rm --entrypoint bash \

@@ -18,6 +18,9 @@ services:
     stdin_open: true    # Mantener stdin abierto (-i)
     tty: true           # Asignar pseudo-TTY (-t)
     privileged: true
+    # Debe coincidir con el GID del socket Docker del host para que estudiante pueda usarlo.
+    group_add:
+      - "${DOCKER_GID:?Exporta DOCKER_GID con el GID de /var/run/docker.sock}"
     volumes:
       - lab-data:/home/estudiante/laboratorio
       - ./resultados:/home/estudiante/laboratorio/resultados
