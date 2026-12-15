@@ -39,6 +39,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     fdisk \
     python3 \
     docker.io \
+    docker-compose-v2 \
     pandoc \
     texlive-latex-base \
     texlive-latex-extra \

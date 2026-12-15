@@ -11,6 +11,7 @@
 ## Quick path
 
 ```bash
+docker compose version
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
 export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
@@ -19,7 +20,13 @@ docker compose up -d
 docker compose exec lab-linux bash
 ```
 
-Dentro del contenedor: `menu` · `jugar` · `retos` · `tareas` · `evaluar` · `progreso`
+Dentro del contenedor: `menu` · `jugar` · `retos` · `tareas` · `evaluar` · `progreso`.
+
+Comprueba Compose antes de la tarea Docker:
+
+```bash
+docker compose version --short
+```
 
 ## Ejecutar la imagen publicada en Docker Hub (x86_64)
 
@@ -76,7 +83,29 @@ unidad 2       retos        (terminal)    evaluar    revelar-frase
 
 ## Tareas curriculares
 
-Desde `menu`, selecciona **`t`** para abrir **Tareas curriculares**. Esta sección reúne las fichas de trabajo proporcionadas por el docente, con objetivo, contenidos teóricos, tiempo estimado, nivel y rúbrica. También puedes abrirla directamente con `tareas`.
+Inicia una tarea:
+
+```bash
+tareas
+```
+
+Elige su número. El menú vuelve al shell. Ejecuta el comando mostrado y valida cada paso con:
+
+```bash
+verificar
+```
+
+`comprobar` no existe. Para pedir ayuda usa:
+
+```bash
+pista
+```
+
+Antes de la tarea Docker, comprueba Compose v2:
+
+```bash
+docker compose version --short
+```
 
 ## Frase secreta
 
@@ -217,7 +246,11 @@ docker compose exec lab-linux bash
 | Contenedor no inicia | `docker compose logs lab-linux` → `docker compose build --no-cache` |
 | Comandos no funcionan | Verificar que estás dentro: `docker compose exec lab-linux bash` |
 | Pruebas fallan | directorio debe ser `~/laboratorio`, nombres exactos |
-| El acceso al daemon Docker falla | Verificar que Docker esté activo y que el socket `/var/run/docker.sock` sea accesible en la VM dedicada |
+| El acceso al daemon Docker falla | Verifica Docker y `/var/run/docker.sock` en la VM dedicada |
+| `docker compose` falla en el host | Instala Compose v2 y ejecuta `docker compose version` |
+| `docker compose` falla dentro de una imagen iniciada con `docker run` | Actualiza la imagen, recrea el contenedor `lab` y ejecuta `docker compose version --short` |
+
+Con Compose, usa el servicio `lab-linux`; su contenedor es `mi-lab-linux`. Con `docker run`, el contenedor se llama `lab`.
 
 ## Arquitectura
 
