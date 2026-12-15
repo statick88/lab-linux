@@ -17,9 +17,12 @@ menu_interactivo() {
     while true; do
         clear
         mostrar_menu_principal
-        echo -n "  Selecciona una opción (1-11, s=frase, q=salir): "
+        echo -n "  Selecciona una opción (1-11, t=tareas, s=frase, q=salir): "
         read -r choice
         case "$choice" in
+            t|T|tareas)
+                mostrar_menu_tareas
+                ;;
             q|Q|quit|exit)
                 echo "  👋 ¡Hasta luego!"
                 break

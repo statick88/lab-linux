@@ -35,6 +35,7 @@ source /shared/interactive.sh
 alias menu='menu_interactivo'
 alias jugar='jugar_interactivo'
 alias retos='ver_retos_unidad'
+alias tareas='mostrar_menu_tareas'
 alias evaluar='evaluar_interactivo'
 alias progreso='mostrar_progreso_global'
 alias pista='dar_pista'
@@ -63,6 +64,7 @@ echo -e "  ${CYAN}Comandos disponibles:${RESET}"
 echo "    ${VERDE}menu${RESET}          - Menú interactivo principal"
 echo "    ${VERDE}jugar${RESET}         - Modo juego interactivo"
 echo "    ${VERDE}retos${RESET}         - Ver retos de la unidad"
+echo "    ${VERDE}tareas${RESET}        - Ver tareas curriculares"
 echo "    ${VERDE}evaluar${RESET}       - Evaluar progreso"
 echo "    ${VERDE}revelar-frase${RESET} - Ver frase secreta"
 echo "    ${VERDE}progreso${RESET}      - Ver progreso global"
