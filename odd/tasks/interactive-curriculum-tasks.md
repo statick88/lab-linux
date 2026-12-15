@@ -18,12 +18,12 @@ S6. “📘 Unidad 10: Nginx y SSL” with “Configurar Nginx como servidor web
 
 ## Tasks
 
-- T1 · S1-S2 · Map existing interactive validators and define the task-lab model · inline · completed
-- T2 · S1-S3 · Implement guided, verifiable Ubuntu simulation · inline · completed
-- T3 · S1-S4 · Implement guided, verifiable Docker practice · inline · completed
-- T4 · S1-S5 · Implement guided, verifiable Apache practice · inline · completed
-- T5 · S1-S6 · Implement guided, verifiable Nginx/TLS practice · inline · completed
-- T6 · S1-S6 · Verify menu integration, docs and automated checks · inline · completed
+- T1 · S1-S2 · Map existing interactive validators and define the task-lab model · inline · 461b13c
+- T2 · S1-S3 · Implement guided, verifiable Ubuntu simulation · inline · c74bd2e
+- T3 · S1-S4 · Implement guided, verifiable Docker practice · inline · 011c35e
+- T4 · S1-S5 · Implement guided, verifiable Apache practice · inline · 64b1370
+- T5 · S1-S6 · Implement guided, verifiable Nginx/TLS practice · inline · c6490a6
+- T6 · S1-S6 · Verify menu integration, docs and automated checks · inline · 8f2b639, 8f65859
 
 ## Log
 
@@ -39,4 +39,6 @@ L5. Implemented T3-T5: Docker validates real, labelled daemon resources bound to
 
 L6. Runtime verification found that the socket group GID differs from the image's `docker` group. The direct and Compose instructions now require the host socket GID (`DOCKER_GID` / `--group-add`) so the non-root student account can use Docker.
 
-L7. Follow-up verification hardens Nginx against forged syntax evidence by rerunning `nginx -t` without starting a service, and validates live Compose container labels, project ownership and localhost binding. Focused stub tests cover rejected unsafe runtime states; CI runs both curriculum tests while retaining metrics checks.
+L7. Follow-up verification hardens Nginx against forged syntax evidence by rerunning `nginx -t` without starting a service, and validates live Compose container labels, project ownership and localhost binding. Focused stub tests cover rejected unsafe runtime states; CI runs the full curriculum test set while retaining metrics checks.
+
+L8. Native high-risk review required a bounded correction: preserve and restore the legacy `pista` alias on return to normal labs, capture Apache config-test stderr as evidence, and use BSD `stat -f` in the macOS Compose instructions. The corrected candidate was approved.
