@@ -11,7 +11,7 @@
 ## Quick path
 
 ```bash
-docker compose version
+docker compose version --short
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
 export DOCKER_GID="$(stat -c '%g' /var/run/docker.sock)"
@@ -200,7 +200,7 @@ sudo usermod -aG docker "$USER"
 # Cierra y vuelve a abrir la sesión para aplicar el nuevo grupo.
 
 docker version
-docker compose version
+docker compose version --short
 
 git clone https://github.com/statick88/lab-linux.git
 cd lab-linux
@@ -247,7 +247,7 @@ docker compose exec lab-linux bash
 | Comandos no funcionan | Verificar que estás dentro: `docker compose exec lab-linux bash` |
 | Pruebas fallan | directorio debe ser `~/laboratorio`, nombres exactos |
 | El acceso al daemon Docker falla | Verifica Docker y `/var/run/docker.sock` en la VM dedicada |
-| `docker compose` falla en el host | Instala Compose v2 y ejecuta `docker compose version` |
+| `docker compose` falla en el host | Instala Compose v2 y ejecuta `docker compose version --short` |
 | `docker compose` falla dentro de una imagen iniciada con `docker run` | Actualiza la imagen, recrea el contenedor `lab` y ejecuta `docker compose version --short` |
 
 Con Compose, usa el servicio `lab-linux`; su contenedor es `mi-lab-linux`. Con `docker run`, el contenedor se llama `lab`.
